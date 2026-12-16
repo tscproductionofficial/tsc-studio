@@ -29,7 +29,7 @@ canvas{width:100%;display:block;border-radius:4px;border:1px solid var(--bd);bac
 .bar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 .guide summary{cursor:pointer;font-weight:600}.guide code{font-family:monospace;font-size:12px;background:var(--bg);border:1px solid var(--bd);border-radius:4px;padding:1px 5px;word-break:break-word}
 .bxl{display:flex;flex-wrap:wrap;gap:8px}.bx{display:flex;align-items:center;gap:6px;border:1px solid var(--bd);border-radius:8px;padding:4px 8px;font-size:12px}.bx img{height:32px;width:auto;background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/10px 10px;border-radius:4px}.bx code{font-size:12px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;max-height:460px;overflow:auto;padding:2px}[hidden]{display:none!important}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}[hidden]{display:none!important}
 .pc{border:1px solid var(--bd);border-radius:10px;padding:10px;background:var(--bg)}.pc input,.pc select,.pc textarea{padding:6px;background:var(--card)}.pc textarea{height:50px;font-family:inherit;margin-bottom:6px}
 .pc .r{display:flex;gap:6px;align-items:center;margin-bottom:6px}.pc .r input{flex:1}.pc .no{color:var(--mu);font-size:12px;min-width:16px}
 .pc .g2,.pm .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pc .f{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mu);margin:0}
@@ -38,6 +38,12 @@ canvas{width:100%;display:block;border-radius:4px;border:1px solid var(--bd);bac
 details.adv{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}details.adv summary{font-weight:600;color:var(--tx)}
 .seg{display:inline-flex;gap:0}.seg button{border-radius:0}.seg button:first-child{border-radius:8px 0 0 8px}.seg button:last-child{border-radius:0 8px 8px 0}.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .tg{width:32px;height:30px;border:1px solid var(--bd);border-radius:6px;background:var(--card);cursor:pointer;color:inherit;font-size:14px;padding:0}.tg.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#t-plate{max-width:1500px;grid-template-columns:minmax(440px,580px) minmax(0,1fr);align-items:start}
+.pl-left{display:flex;flex-direction:column;gap:16px;min-width:0}
+.pl-right{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;min-width:0}
+.pl-right .bar{position:sticky;top:-16px;z-index:2;background:var(--card);padding:12px 0 10px;margin:-12px 0 6px}
+.item.hl{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+@media(max-width:1000px){#t-plate{grid-template-columns:1fr}.pl-right{position:static;max-height:none}.pl-right .bar{position:static}}
 .gt{overflow-x:auto}.guide table{width:100%;border-collapse:collapse;font-size:13px}.guide th{text-align:left;color:var(--mu);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--bd)}
 .guide td{padding:8px;border-bottom:1px solid var(--bd);vertical-align:top}.guide td:last-child{white-space:nowrap}.guide .gl{margin:10px 0 0;padding-left:18px}.guide .gl li{margin:3px 0}
 </style>
@@ -87,7 +93,7 @@ details.adv{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}deta
   <p class="s" style="margin:0 0 6px"><code>COMMUTER LINE SUPAS | Surabaya Kota - Pasuruan | | kode=SP | box=teal | logo</code></p>
   <p class="s" style="margin:0 0 4px">Arti opsi (semua boleh dikosongkan, urutan bebas):</p>
   <ul class="s gl" style="margin:0">
-   <li><code>kode=SP</code> huruf di dalam badge. <code>box=teal</code> pakai gambar box siap pakai. <code>warna=#3e7b97</code> warna isi badge, <code>bingkai=#929292</code> warna bingkainya, <code>bentuk=pil</code> badge berbentuk kapsul.</li>
+   <li><code>kode=SP</code> huruf di dalam badge. <code>box=teal</code> pakai gambar box siap pakai. <code>warna=#3e7b97</code> warna isi badge, <code>bingkai=#929292</code> warna bingkainya, <code>bentuk=pil</code> badge berbentuk kapsul, <code>bentuk=siku</code> badge persegi bersudut tajam.</li>
    <li><code>atas=teks</code> baris kecil di atas nama papan. Contoh: <code>atas=Commuter Line Bandung Raya Ekonomi</code>.</li>
    <li><code>warnarute=#1f7a3c</code> warna teks rute dan panahnya (judul tetap warna template). Kosong = sama dengan warna teks.</li>
    <li><code>gayanama=tebal,miring,garis</code> dan <code>gayarute=...</code> gaya huruf nama atau rute (pilih satu atau lebih). Kalau tidak ditulis = tebal saja; <code>biasa</code> = tidak tebal. Di mode Kartu pakai tombol B / I / U.</li>
@@ -97,7 +103,8 @@ details.adv{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}deta
    <li><code>file=nama_file</code> nama file hasil tanpa .jpg. Kalau kosong, nama dibuat otomatis dari nama KA.</li>
   </ul>
  </details>
- <div class="card" style="grid-column:1/-1">
+ <div class="pl-left">
+ <div class="card">
   <div class="bar" style="margin-bottom:10px"><b>Daftar papan</b>
    <span class="seg"><button type="button" class="g on" id="p_mk">Kartu</button><button type="button" class="g" id="p_mt">Mode teks</button></span>
    <button type="button" class="g" id="p_add">+ Papan</button></div>
@@ -130,8 +137,9 @@ details.adv{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}deta
     <div><label>Badge: tinggi (px)</label><input id="p_bh" type="number" value="272"></div>
     <div><label>Jarak badge ke teks (px)</label><input id="p_bgap" type="number" value="80"></div>
    </div>
-   <label style="display:flex;gap:8px;align-items:center;margin:10px 0 4px"><input id="p_sk" type="checkbox" checked style="width:auto"> Hapus awalan "KA" dari nama file</label>
-   <label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input id="p_tc" type="checkbox" style="width:auto"> Huruf kapital tiap kata pada nama file</label>
+   <label style="display:flex;gap:8px;align-items:center;margin:10px 0 4px"><input id="p_sk" type="checkbox" checked style="width:auto"> Hapus awalan "KA" dari nama file &amp; config</label>
+   <label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input id="p_tc" type="checkbox" checked style="width:auto"> Huruf kapital tiap kata (nama file &amp; config)</label>
+   <label style="display:flex;gap:8px;align-items:center;margin:4px 0"><input id="p_sp" type="checkbox" checked style="width:auto"> Pakai spasi antar kata, bukan garis bawah</label>
   </details>
   <details class="adv"><summary>Logo &amp; box badge</summary>
    <label>Logo KAI Commuter (PNG transparan)</label>
@@ -143,7 +151,8 @@ details.adv{margin-top:14px;border-top:1px solid var(--bd);padding-top:10px}deta
    <input id="p_bxfile" type="file" accept="image/*" multiple hidden><div id="p_bxlist" class="bxl"></div>
   </details>
  </div>
- <div class="card">
+ </div>
+ <div class="card pl-right">
   <div class="bar"><button id="pzip">Unduh semua (ZIP)</button><span id="pcnt" style="color:var(--mu)"></span></div>
   <div id="pout"></div>
  </div>
@@ -339,7 +348,7 @@ function plItems(){
       else if(key=='logo')it.logo=!/^(tidak|no|0|false)$/i.test(v);
       else if(key=='file')it.file=v;
       else if(key=='skala'){const n=parseFloat(v);if(n>0)it.sk=n;}
-      else if(key=='bentuk')it.shape=/^(pil|kapsul)$/i.test(v)?'pil':'';
+      else if(key=='bentuk')it.shape=/^(pil|kapsul)$/i.test(v)?'pil':(/^(siku|persegi|tajam)$/i.test(v)?'siku':'');
       else if(key=='warna')it.fill=v;
       else if(key=='bingkai')it.border=v;
       else if(key=='huruf')it.lc=v;
@@ -357,11 +366,12 @@ function plFname(it){
   let n;
   if(it.file)n=it.file.replace(/\.jpe?g$/i,'');
   else{n=it.n.replace(/\//g,' ').toLowerCase();if($('p_sk').checked)n=n.replace(/^ka\s+/,'');
-    n=n.replace(/^commuter line\s+/,'commuterline ');if(it.b)n+=' '+it.b.toLowerCase();}
+    if(!$('p_sp').checked)n=n.replace(/^commuter line\s+/,'commuterline ');
+    if(it.b)n+=' '+it.b.toLowerCase();}
   n=n.replace(/[\\/:*?"<>|]+/g,'').replace(/\s+/g,' ').trim()||'papan';
-  if(!it.file&&$('p_tc').checked)n=n.replace(/(^|\s)(\S)/g,(m,a,b)=>a+b.toUpperCase());
-  return n.replace(/ /g,'_');}
-function plUniq(list){const used={};return list.map(it=>{const n=plFname(it);used[n]=(used[n]||0)+1;return used[n]>1?n+'_'+used[n]:n;});}
+  if(!it.file&&$('p_tc').checked)n=n.replace(/(^|[\s-])([a-z])/g,(m,a,b)=>a+b.toUpperCase());
+  return $('p_sp').checked?n:n.replace(/ /g,'_');}
+function plUniq(list){const used={};return list.map(it=>{const n=plFname(it);used[n]=(used[n]||0)+1;return used[n]>1?n+($('p_sp').checked?' ':'_')+used[n]:n;});}
 const plFont=(fs,st)=>`${st&&st.i?'italic ':''}${st&&st.b===false?'normal':'bold'} ${fs}px "${$('p_ff').value.trim()||'Arial'}", Arial, sans-serif`;
 function plCap(x){x.font=plFont(100);const r=x.measureText('H').actualBoundingBoxAscent/100;return r>0.3?r:0.716;}
 function plWrap(x,name,maxW,fs,st){
@@ -430,11 +440,11 @@ function plBadge(x,it,o){
   const l=o.bx,t=o.cy-o.bh/2,w=o.bw,h=o.bh;let lc;
   if(o.box){x.drawImage(o.box.img,l,t,w,h);lc=o.box.dark?'#ffffff':'#000000';}
   else{
-    const r=o.pil?h/2:h*0.19,fill=it.fill||(it.kc?'#ffffff':o.fg),border=it.border||it.kc||'';
+    const r=o.pil?h/2:(o.siku?0:h*0.19),fill=it.fill||(it.kc?'#ffffff':o.fg),border=it.border||it.kc||'';
     if(border){
       const tk=h*(o.lin?(it.fill?0.08:0.11):0.085);
       plPill(x,l,t,w,h,r);x.fillStyle=border;x.fill();
-      plPill(x,l+tk,t+tk,w-2*tk,h-2*tk,o.pil?(h-2*tk)/2:Math.max(2,r-tk*0.6));x.fillStyle=fill;x.fill();
+      plPill(x,l+tk,t+tk,w-2*tk,h-2*tk,o.pil?(h-2*tk)/2:(o.siku?0:Math.max(2,r-tk*0.6)));x.fillStyle=fill;x.fill();
     }else{plPill(x,l,t,w,h,r);x.fillStyle=fill;x.fill();}
     lc=(it.fill||it.kc)?(plLum(fill)>0.7?'#000000':'#ffffff'):o.bg;
   }
@@ -532,16 +542,17 @@ function plDraw(c,it){
   const isCL=/^(KA\s+)?(COMMUTER LINE|CL)\b/i.test(it.n);
   const sk=it.sk?it.sk/100:(lin&&isCL?0.78:1),tt=lin?Math.min(1,Math.max(0,(1-sk)/0.22)):0;
   /* badge */
-  const hasB=!!it.k,box=hasB&&it.box?plBoxGet(it.box):null,pil=hasB&&!box&&it.shape=='pil';
+  const hasB=!!it.k,box=hasB&&it.box?plBoxGet(it.box):null,pil=hasB&&!box&&it.shape=='pil',siku=hasB&&!box&&it.shape=='siku';
   const mk=1-0.13*tt;
   let bw=(+$('p_bw').value||286)*S*mk,bh=(+$('p_bh').value||246)*S*mk;
   const bx=(+$('p_bx').value||53)*S*(1-0.5*tt),bgap=(+$('p_bgap').value||52)*S*(1-0.55*tt);
   if(pil){bh*=0.85;bw=bh*1.82;}
+  if(siku)bh*=0.8;
   const textL=hasB?bx+bw+bgap:mL,rightM=hasB?Math.min(mL,70*S):mL,maxW=W-textL-rightM;
   x.textBaseline='alphabetic';x.textAlign='left';
   const cr=plCap(x),sc=(+$('p_sc').value||100)/100,capF=st=='clr'?0.192:0.172;
   const cY=bar?barTop/2+(lin?H*(-0.01+0.036*tt):0):H/2;
-  if(hasB)plBadge(x,it,{bx,cy:cY,bw,bh,fg,bg,cr,H,lin,box,pil});
+  if(hasB)plBadge(x,it,{bx,cy:cY,bw,bh,fg,bg,cr,H,lin,box,pil,siku});
   const availH=barTop*0.9,yC=bar?(hasB?(lin?cY+0.012*H:barTop*0.495):barTop*0.466):(st=='clr'&&lg?H*0.535:H*0.5);
   const rr=lin?(isCL?0.84:0.69):0.625,pitch=lin?1.5:1.33,rpitch=lin?1.45:1.36,gap=lin?0.62:0.5;
   let k=1,B,lim=null;
@@ -590,6 +601,7 @@ function plRenderAll(){
     hd.append(t,bw);d.append(hd,c);out.append(d);
   });
   plLogoNote();renderCfg();
+  if(PLMODE=='k'&&PLPEEK>=0)$('pout').querySelectorAll('.item').forEach((e,k)=>e.classList.toggle('hl',k==PLPEEK));
 }
 $('pzip').onclick=async()=>{
   const list=plItems();if(!list.length)return;
@@ -607,12 +619,13 @@ $('pzip').onclick=async()=>{
   }
   save(makeZip(files),'papan_nama_textures.zip');
 };
-const PLS=['p_style','p_list','p_w','p_h','p_bg','p_fg','p_m','p_ff','p_sc','p_q','p_bar','p_bx','p_bw','p_bh','p_bgap','p_lw'],PLC=['p_tx','p_cz','p_sk','p_tc','p_up'];
+const PLS=['p_style','p_list','p_w','p_h','p_bg','p_fg','p_m','p_ff','p_sc','p_q','p_bar','p_bx','p_bw','p_bh','p_bgap','p_lw'],PLC=['p_tx','p_cz','p_sk','p_tc','p_sp','p_up'];
 function plPersist(){try{const s={};PLS.forEach(i=>s[i]=$(i).value);PLC.forEach(i=>s[i]=$(i).checked);localStorage.setItem('tsc_plate',JSON.stringify(s));}catch(e){}}
 function plRestore(){
   let s=null;try{s=JSON.parse(localStorage.getItem('tsc_plate')||'null');}catch(e){}
   $('p_list').value=PLDEF;
   if(s){PLS.forEach(i=>{if(s[i]!=null)$(i).value=s[i];});PLC.forEach(i=>{if(s[i]!=null)$(i).checked=s[i];});}
+  if(s&&s.p_sp==null){$('p_sk').checked=true;$('p_tc').checked=true;$('p_sp').checked=true;}
   if(!s||!['lin','klb','lux','clr'].includes(s.p_style)){const q=PL.lin;$('p_bg').value=q.bg;$('p_fg').value=q.fg;$('p_bar').value=q.bar;$('p_bx').value=q.bx;$('p_bw').value=q.bw;$('p_bh').value=q.bh;$('p_bgap').value=q.bgap;$('p_lw').value=q.lw;$('p_up').checked=true;$('p_style').value='lin';}
 }
 let ptmr;const plLater=()=>{clearTimeout(ptmr);ptmr=setTimeout(()=>{plRenderAll();plPersist();},150);};
@@ -648,14 +661,20 @@ async function plSavedFont(){
   plRenderAll();
 }
 /* ===== KARTU PAPAN (antarmuka di atas daftar teks; teks tetap jadi sumber data) ===== */
-let PLCARDS=[],PLMODE='k';
+let PLCARDS=[],PLMODE='k',PLPEEK=-1;
+function plPeek(idx,scroll){
+  PLPEEK=idx<0?-1:PLCARDS.slice(0,idx).filter(c=>c.n.trim()||c.rt.trim()).length;
+  const its=$('pout').querySelectorAll('.item');its.forEach((e,k)=>e.classList.toggle('hl',k==PLPEEK));
+  if(scroll&&its[PLPEEK])its[PLPEEK].scrollIntoView({block:'nearest',behavior:'smooth'});
+}
 const PLLAB=['TAMBAHAN','FAKULTATIF','EKSTRA'];
-const PLJ=[['none','Tanpa badge'],['isi','Kotak (warna gaya)'],['kotak','Kotak warna'],['outline','Outline (isi putih)'],['pil','Pil / kapsul'],['box','Box gambar']];
+const PLJ=[['none','Tanpa badge'],['isi','Kotak (warna gaya)'],['kotak','Kotak warna'],['outline','Outline (isi putih)'],['pil','Pil / kapsul'],['siku','Kotak siku (tanpa lengkung)'],['box','Box gambar']];
 function plHex(v,d){v=(v||'').trim();return/^#[0-9a-f]{6}$/i.test(v)?v:d;}
 function plNewCard(){return{n:'',rt:'',b:'',a:'',logo:false,file:'',sk:'',huruf:'',k:'',jenis:'none',warna:'',bingkai:'',bingkaiOn:false,box:'',rc:'',dn:0,dr:0,dny:0,dry:0,nb:true,ni:false,nu:false,rb:true,ri:false,ru:false};}
 function plJenisDefaults(c){
   if(c.jenis=='kotak'){c.warna=plHex(c.warna,'#3e7b97');c.bingkai=plHex(c.bingkai,'#929292');}
   else if(c.jenis=='pil')c.warna=plHex(c.warna,'#074c8f');
+  else if(c.jenis=='siku')c.warna=plHex(c.warna,'#d9242b');
   else if(c.jenis=='outline')c.warna=plHex(c.warna,'#939393');
   else if(c.jenis=='box'&&!plBoxGet(c.box))c.box=(PLBOX[0]&&PLBOX[0].name)||c.box;
 }
@@ -666,13 +685,14 @@ function plParseCard(l){
   p.slice(3).forEach(f=>{const m=f.match(/^([A-Za-z]+)\s*(?:=\s*(.*))?$/);if(!m)return;const key=m[1].toLowerCase(),v=(m[2]||'').trim();
     if(key=='kode'){const q=v.split(',').map(s=>s.trim());c.k=q[0]||'';kc=q[1]||'';}
     else if(key=='atas')c.a=v;else if(key=='logo')c.logo=!/^(tidak|no|0|false)$/i.test(v);else if(key=='file')c.file=v;
-    else if(key=='skala')c.sk=v;else if(key=='huruf')c.huruf=v;else if(key=='bentuk')shape=/^(pil|kapsul)$/i.test(v)?'pil':'';
+    else if(key=='skala')c.sk=v;else if(key=='huruf')c.huruf=v;else if(key=='bentuk')shape=/^(pil|kapsul)$/i.test(v)?'pil':(/^(siku|persegi|tajam)$/i.test(v)?'siku':'');
     else if(key=='warna')fill=v;else if(key=='bingkai')border=v;else if(key=='box')c.box=v.toLowerCase();else if(key=='warnarute')c.rc=v;else if(key=='gesernama')c.dn=parseFloat(v)||0;else if(key=='geserrute')c.dr=parseFloat(v)||0;else if(key=='gesernamay')c.dny=parseFloat(v)||0;else if(key=='geserrutey')c.dry=parseFloat(v)||0;
     else if(key=='gayanama'){const z=plStyleParse(v);c.nb=z.b;c.ni=z.i;c.nu=z.u;}
     else if(key=='gayarute'){const z=plStyleParse(v);c.rb=z.b;c.ri=z.i;c.ru=z.u;}});
   if(c.k){
     if(c.box)c.jenis='box';
     else if(shape=='pil'){c.jenis='pil';c.warna=fill;}
+    else if(shape=='siku'){c.jenis='siku';c.warna=fill;}
     else if(kc){c.jenis='outline';c.warna=kc;}
     else if(fill||border){c.jenis='kotak';c.warna=fill;c.bingkai=border;c.bingkaiOn=!!border;}
     else c.jenis='isi';
@@ -687,7 +707,8 @@ function plSerialize(c){
     else{o.push('kode='+c.k);
       if(c.jenis=='box'&&c.box)o.push('box='+c.box);
       if(c.jenis=='pil')o.push('bentuk=pil');
-      if((c.jenis=='pil'||c.jenis=='kotak')&&c.warna)o.push('warna='+c.warna);
+      if(c.jenis=='siku')o.push('bentuk=siku');
+      if((c.jenis=='pil'||c.jenis=='kotak'||c.jenis=='siku')&&c.warna)o.push('warna='+c.warna);
       if(c.jenis=='kotak'&&c.bingkaiOn&&c.bingkai)o.push('bingkai='+c.bingkai);}
     if(c.huruf)o.push('huruf='+c.huruf);
   }
@@ -741,7 +762,7 @@ function plCardsRender(){
       if(c.jenis=='box'){
         const bs=plH('select',{},PLBOX.map(b=>plH('option',{value:b.name},b.name)));bs.value=c.box;
         bs.addEventListener('change',()=>{c.box=bs.value;upd();});sub.append(plF('Box',bs));}
-      if(c.jenis=='kotak'||c.jenis=='pil'||c.jenis=='outline'){
+      if(c.jenis=='kotak'||c.jenis=='pil'||c.jenis=='outline'||c.jenis=='siku'){
         const col=plH('input',{type:'color'});col.value=plHex(c.warna,'#888888');col.addEventListener('input',()=>{c.warna=col.value;upd();});
         sub.append(plF(c.jenis=='outline'?'Warna bingkai':'Warna isi',col));}
       if(c.jenis=='kotak'){
@@ -761,7 +782,7 @@ function plCardsRender(){
     const dup=plH('button',{type:'button',class:'g',title:'Salin papan ini'},'Salin'),del=plH('button',{type:'button',class:'g',title:'Hapus papan ini'},'Hapus');
     dup.onclick=()=>{PLCARDS.splice(idx+1,0,Object.assign({},c));plToText();plCardsRender();plLater();};
     del.onclick=()=>{PLCARDS.splice(idx,1);plToText();plCardsRender();plLater();};
-    host.append(plH('div',{class:'pc'},
+    const pc=plH('div',{class:'pc'},
       plH('div',{class:'r'},plH('b',{class:'no'},String(idx+1)),name,dup,del),
       rt,
       plH('div',{class:'bsub'},plF('Warna rute',plH('span',{class:'inl'},rcOn,rcCol))),
@@ -771,7 +792,9 @@ function plCardsRender(){
       plH('div',{class:'g2'},plF('Label',label),plF('Badge',jen)),
       sub,
       plH('label',{class:'ck'},logo,' Tampilkan logo KAI Commuter'),
-      more));
+      more);
+    pc.addEventListener('focusin',()=>plPeek(idx,true));pc.addEventListener('click',()=>plPeek(idx,true));
+    host.append(pc);
   });
   if(!PLCARDS.length)host.append(plH('p',{class:'s'},'Belum ada papan. Klik "+ Papan" untuk menambah.'));
 }
